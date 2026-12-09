@@ -2,16 +2,16 @@
 // Chassis constructor
 ez::Drive chassis(
 
-    {1, 2, 3},     // Left Chassis Ports (negative port will reverse it!)
-    {-4, -5, -6},  // Right Chassis Ports (negative port will reverse it!)
+    {11, 12, -13},   // Left Chassis Ports (negative port will reverse it!)
+    {-20, -19, 18},  // Right Chassis Ports (negative port will reverse it!)
 
-    7,      // IMU Port
+    14,     // IMU Port
     2.750,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     450);   // Wheel RPM = cartridge * (motor gear / wheel gear)
 
 // - `4.0` is the distance from the center of the wheel to the center of the robot
-ez::tracking_wheel horiz_tracker(8, 2.00, 4.0);  // This tracking wheel is perpendicular to the drive wheels
-ez::tracking_wheel vert_tracker(9, 2.00, 4.0);   // This tracking wheel is parallel to the drive wheels
+ez::tracking_wheel horiz_tracker(15, 2.00, 4.0);  // This tracking wheel is perpendicular to the drive wheels
+ez::tracking_wheel vert_tracker(16, 2.00, 4.0);   // This tracking wheel is parallel to the drive wheels
 
 void initialize() {
   // Print our branding over your terminal :D
@@ -71,18 +71,16 @@ void disabled() {
   // . . .
 }
 
-
 void competition_initialize() {
   // . . .
 }
 
-
 void autonomous() {
-  chassis.pid_targets_reset();                // Resets PID targets to 0
-  chassis.drive_imu_reset();                  // Reset gyro position to 0
-  chassis.drive_sensor_reset();               // Reset drive sensors to 0
-  chassis.odom_xyt_set(0_in, 0_in, 0_deg);    // Set the current position, you can start at a specific position with this
-  chassis.drive_brake_set(MOTOR_BRAKE_HOLD);  // Set motors to hold.  This helps autonomous consistency
+  chassis.pid_targets_reset();                   // Resets PID targets to 0
+  chassis.drive_imu_reset();                     // Reset gyro position to 0
+  chassis.drive_sensor_reset();                  // Reset drive sensors to 0
+  chassis.odom_xyt_set(0_in, 0_in, 0_deg);       // Set the current position, you can start at a specific position with this
+  chassis.drive_brake_set(MOTOR_BRAKE_HOLD);     // Set motors to hold.  This helps autonomous consistency
   ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
 }
 
