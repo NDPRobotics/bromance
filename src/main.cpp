@@ -65,7 +65,18 @@ void initialize() {
   chassis.initialize();
   ez::as::initialize();
   master.rumble(chassis.drive_imu_calibrated() ? "." : "---");
+  l_lift.tare_position();
 }
+
+void lift_task() {
+  pros::delay(2000);
+  while (true) {
+    pros::delay(ez::util::DELAY_TIME);
+    if (manualLiftControl) continue;
+    set_lift(liftPID.compute(l_lift.get_position()));
+  }
+}
+pros::Task Lift_Task(lift_task);  // Create the task, this will cause the function to start running
 
 void disabled() {
   // . . .
@@ -179,6 +190,8 @@ void ez_template_extras() {
   }
 }
 
+bool manualLiftControl = false;
+
 void opcontrol() {
   // This is preference to what you like to drive on
   chassis.drive_brake_set(MOTOR_BRAKE_COAST);
@@ -186,7 +199,7 @@ void opcontrol() {
   while (true) {
     ez_template_extras();
     // chassis.opcontrol_tank();  // Tank control
-    // chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
+    chassis.opcontrol_arcade_standard(ez::SPLIT);  // Standard split arcade
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
@@ -209,6 +222,16 @@ void opcontrol() {
       toggle.move(127);
     } else {
       toggle.move(0);
+    }
+
+    if (master.get_digital(DIGITAL_L1)) {
+      set_lift(127);
+      manualLiftControl = true;
+    } else if (master.get_digital(DIGITAL_L2)) {
+      set_lift(-127);
+      manualLiftControl = true;
+    } else if (manualLiftControl) {
+      set_lift(0);
     }
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
