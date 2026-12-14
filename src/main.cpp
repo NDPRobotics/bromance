@@ -205,7 +205,7 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
     // Claw
-    if (master.get_digital_new_press(DIGITAL_R1)) {
+    if (master.get_digital_new_press(DIGITAL_B)) {
       claw_running = !claw_running;
     }
     // Spin the claw if claw_running is true
@@ -218,8 +218,10 @@ void opcontrol() {
     }
 
     // Roller
-    if (master.get_digital(DIGITAL_R2)) {
+    if (master.get_digital(DIGITAL_R1)) {
       toggle.move(127);
+    } else if (master.get_digital(DIGITAL_R2)) {
+      toggle.move(-127);
     } else {
       toggle.move(0);
     }
