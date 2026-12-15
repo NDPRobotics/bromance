@@ -10,8 +10,8 @@ ez::Drive chassis(
     450);   // Wheel RPM = cartridge * (motor gear / wheel gear)
 
 // - `4.0` is the distance from the center of the wheel to the center of the robot
-ez::tracking_wheel horiz_tracker(15, 2.00, 4.0);  // This tracking wheel is perpendicular to the drive wheels
-ez::tracking_wheel vert_tracker(16, 2.00, 4.0);   // This tracking wheel is parallel to the drive wheels
+// ez::tracking_wheel horiz_tracker(15, 2.00, 4.0);  // This tracking wheel is perpendicular to the drive wheels
+// ez::tracking_wheel vert_tracker(16, 2.00, 4.0);   // This tracking wheel is parallel to the drive wheels
 
 void initialize() {
   // Print our branding over your terminal :D
@@ -21,11 +21,11 @@ void initialize() {
   // Look at your horizontal tracking wheel and decide if it's in front of the midline of your robot or behind it
   //  - change `back` to `front` if the tracking wheel is in front of the midline
   //  - ignore this if you aren't using a horizontal tracker
-  chassis.odom_tracker_front_set(&horiz_tracker);
+  // chassis.odom_tracker_front_set(&horiz_tracker);
   // Look at your vertical tracking wheel and decide if it's to the left or right of the center of the robot
   //  - change `left` to `right` if the tracking wheel is to the right of the centerline
   //  - ignore this if you aren't using a vertical tracker
-  chassis.odom_tracker_left_set(&vert_tracker);
+  // chassis.odom_tracker_left_set(&vert_tracker);
 
   // chassis.odom_tracker_left_set(&left_tracker);
   // chassis.odom_tracker_right_set(&right_tracker);
@@ -67,16 +67,6 @@ void initialize() {
   master.rumble(chassis.drive_imu_calibrated() ? "." : "---");
   l_lift.tare_position();
 }
-
-void lift_task() {
-  pros::delay(2000);
-  while (true) {
-    pros::delay(ez::util::DELAY_TIME);
-    if (manualLiftControl) continue;
-    set_lift(liftPID.compute(l_lift.get_position()));
-  }
-}
-pros::Task Lift_Task(lift_task);  // Create the task, this will cause the function to start running
 
 void disabled() {
   // . . .
@@ -198,8 +188,8 @@ void opcontrol() {
   bool claw_running = false;
   while (true) {
     ez_template_extras();
-    // chassis.opcontrol_tank();  // Tank control
-    chassis.opcontrol_arcade_standard(ez::SPLIT);  // Standard split arcade
+    chassis.opcontrol_tank();  // Tank control
+    // chassis.opcontrol_arcade_standard(ez::SPLIT);  // Standard split arcade
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
@@ -239,3 +229,13 @@ void opcontrol() {
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 }
+
+void lift_task() {
+  pros::delay(2000);
+  while (true) {
+    pros::delay(ez::util::DELAY_TIME);
+    if (manualLiftControl) continue;
+    set_lift(liftPID.compute(l_lift.get_position()));
+  }
+}
+pros::Task Lift_Task(lift_task);  // Create the task, this will cause the function to start running
