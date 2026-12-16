@@ -2,8 +2,8 @@
 // Chassis constructor
 ez::Drive chassis(
 
-    {11, 12, -13},   // Left Chassis Ports (negative port will reverse it!)
-    {-20, -19, 18},  // Right Chassis Ports (negative port will reverse it!)
+    {-11, -12, 13},  // Left Chassis Ports (negative port will reverse it!)
+    {20, 19, -18},   // Right Chassis Ports (negative port will reverse it!)
 
     14,     // IMU Port
     2.750,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
@@ -185,32 +185,8 @@ void opcontrol() {
   bool claw_running = false;
   while (true) {
     ez_template_extras();
-    // chassis.opcontrol_tank();  // Tank control
-    // chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
-    // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
-    // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
-    // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
-
-    // Claw
-    if (master.get_digital_new_press(DIGITAL_R1)) {
-      claw_running = !claw_running;
-    }
-    // Spin the claw if claw_running is true
-    if (claw_running) {
-      claw.move(127);
-    }
-    // Rotate the claw if claw_running is false
-    else {
-      claw.move(-127);
-    }
-
-    // Roller
-    if (master.get_digital(DIGITAL_R2)) {
-      toggle.move(127);
-    } else {
-      toggle.move(0);
-    }
-
+    chassis.opcontrol_arcade_standard(ez::SPLIT);  // Standard split arcade
+    // Claw _______________________
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 }
