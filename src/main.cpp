@@ -3,7 +3,7 @@
 ez::Drive chassis(
 
     {-11, -12, 13},  // Left Chassis Ports (negative port will reverse it!)
-    {20, 19, -18},   // Right Chassis Ports (negative port will reverse it!)
+    {21, 19, -18},   // Right Chassis Ports (negative port will reverse it!)
 
     14,     // IMU Port
     2.750,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
