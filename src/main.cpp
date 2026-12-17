@@ -65,6 +65,8 @@ void initialize() {
   chassis.initialize();
   ez::as::initialize();
   master.rumble(chassis.drive_imu_calibrated() ? "." : "---");
+  l_lift.tare_position();
+  liftPID.exit_condition_set(80, 50, 300, 150, 500, 500);
 }
 
 void disabled() {
@@ -179,14 +181,68 @@ void ez_template_extras() {
   }
 }
 
+bool manualLiftControl = false;
+
 void opcontrol() {
   // This is preference to what you like to drive on
   chassis.drive_brake_set(MOTOR_BRAKE_COAST);
-  bool claw_running = false;
+  int roller_state = 0;
   while (true) {
     ez_template_extras();
     chassis.opcontrol_arcade_standard(ez::SPLIT);  // Standard split arcade
-    // Claw _______________________
+
+    // CLAW ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    if (master.get_digital_new_press(DIGITAL_B)) {
+      if (roller_state == 1) {
+        roller_state = -1;  // Switch from intaking to outtaking
+      } else {
+        // If stopped (0) or outtaking (-1), switch to intaking (1)
+        roller_state = 1;
+      }
+    }
+
+    // Check if A was newly pressed to stop completely
+    if (master.get_digital_new_press(DIGITAL_A)) {
+      roller_state = 0;
+    }
+
+    // Apply motor power based on the current state
+    if (roller_state == 1) {
+      claw.move(127);  // Full speed intake (reverse sign if spinning backwards)
+    } else if (roller_state == -1) {
+      claw.move(-127);  // Full speed outtake
+    } else {
+      claw.move(0);  // Stop motor
+    }
+
+    // LIFT ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    if (master.get_digital(DIGITAL_L1)) {
+      set_lift(127);
+      manualLiftControl = true;
+    } else if (master.get_digital(DIGITAL_L2)) {
+      set_lift(-127);
+      manualLiftControl = true;
+    } else if (manualLiftControl) {
+      set_lift(0);
+    }
+
+    // TOGGLE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    if (master.get_digital(DIGITAL_R1)) {
+      toggle.move(127);
+    } else if (master.get_digital(DIGITAL_R2)) {
+      toggle.move(-127);
+    } else {
+      toggle.move(0);
+    }
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
+  }
+}
+
+void lift_task() {
+  pros::delay(2000);
+  while (true) {
+    pros::delay(ez::util::DELAY_TIME);
+    if (manualLiftControl) continue;
+    set_lift(liftPID.compute(l_lift.get_position()));
   }
 }
