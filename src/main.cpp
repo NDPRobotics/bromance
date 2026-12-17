@@ -246,3 +246,4 @@ void lift_task() {
     set_lift(liftPID.compute(l_lift.get_position()));
   }
 }
+pros::Task LiftTask(lift_task);
