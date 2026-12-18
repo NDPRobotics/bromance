@@ -208,9 +208,9 @@ void opcontrol() {
 
     // Apply motor power based on the current state
     if (roller_state == 1) {
-      claw.move(127);  // Full speed intake (reverse sign if spinning backwards)
+      claw.move(-127);  // Full speed intake (reverse sign if spinning backwards)
     } else if (roller_state == -1) {
-      claw.move(-127);  // Full speed outtake
+      claw.move(127);  // Full speed outtake
     } else {
       claw.move(0);  // Stop motor
     }
