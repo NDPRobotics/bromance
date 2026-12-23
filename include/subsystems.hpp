@@ -7,7 +7,7 @@ extern ez::Drive chassis;
 
 // LIFT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 inline pros::Motor l_lift(1);
-inline pros::Motor r_lift(-10);
+inline pros::Motor r_lift(-9);
 
 inline void set_lift(int input) {
   l_lift.move(input);
@@ -23,7 +23,7 @@ inline void lift_wait() {
 }
 
 // TOGGLE~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-inline pros::Motor toggle(3);
+inline pros::Motor toggle(-8);
 
 // CLAW~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 inline pros::Motor claw(-2);
