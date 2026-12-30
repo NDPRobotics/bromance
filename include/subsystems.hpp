@@ -14,7 +14,7 @@ inline void set_lift(int input) {
   r_lift.move(input);
 }
 
-inline ez::PID liftPID{0.45, 0, 0, 0, "Lift"};
+inline ez::PID liftPID{2, 0, 15, 0, "Lift"};
 
 inline void lift_wait() {
   while (liftPID.exit_condition({l_lift, r_lift}, true) == ez::RUNNING) {
