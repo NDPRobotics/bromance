@@ -8,9 +8,9 @@ const int SWING_SPEED = 110;
 ///
 void default_constants() {
   // P, I, D, and Start I
-  chassis.pid_drive_constants_set(22.0, 0.0, 150.0);         // fwd/rev constants, used for odom and non odom motions
+  chassis.pid_drive_constants_set(20.0, 0.0, 140.0);         // fwd/rev constants, used for odom and non odom motions
   chassis.pid_heading_constants_set(11.0, 0.0, 20.0);        // Holds the robot straight while going forward without odom
-  chassis.pid_turn_constants_set(3.0, 0.05, 50.0, 50.0);     // Turn in place constants
+  chassis.pid_turn_constants_set(3.0, 0.05, 20.0, 15.0);     // Turn in place constants
   chassis.pid_swing_constants_set(6.0, 0.0, 65.0);           // Swing constants
   chassis.pid_odom_angular_constants_set(6.5, 0.0, 52.5);    // Angular control for odom motions
   chassis.pid_odom_boomerang_constants_set(17, 0.0, 120.5);  // Angular control for boomerang motions
@@ -426,19 +426,18 @@ void close_auton() {
   toggle.move(0);
 
   // Preload
-  liftPID.target_set(400);
-
   chassis.pid_odom_set({{0_in, 24_in}, ez::fwd, 110});
   chassis.pid_wait();
-  lift_wait();
 
+  liftPID.target_set(400);
   chassis.pid_turn_set(90_deg, 100);
-  chassis.pid_wait_quick_chain();
+  chassis.pid_wait_quick();
+  lift_wait();
 
   chassis.pid_odom_set({{24_in, 24_in}, ez::fwd, 110});
   chassis.pid_wait();
 
-  liftPID.target_set(-600);
+  liftPID.target_set(-500);
   lift_wait();
   claw.move(127);
 
@@ -448,7 +447,7 @@ void close_auton() {
   claw.move(-127);
 
   chassis.pid_turn_set({38_in, 52_in}, ez::fwd, 100);
-  chassis.pid_wait_quick_chain();
+  chassis.pid_wait_quick();
 
   chassis.pid_odom_set({{38_in, 52_in}, ez::fwd, 110});
   chassis.pid_wait_quick();
@@ -456,15 +455,15 @@ void close_auton() {
   // Score Set 1
   liftPID.target_set(800);
   chassis.pid_turn_set({24_in, 24_in}, ez::fwd, 100);
-  chassis.pid_wait_quick_chain();
+  chassis.pid_wait_quick();
   lift_wait();
 
   chassis.pid_odom_set({{24_in, 24_in}, ez::fwd, 110});
   chassis.pid_wait_quick();
 
-  liftPID.target_set(-1000);
-  claw.move(127);
+  liftPID.target_set(-900);
   lift_wait();
+  claw.move(127);
 
   // Grab Set 2
   chassis.pid_odom_set({{24_in, 36_in}, ez::rev, 110});
@@ -473,15 +472,15 @@ void close_auton() {
   claw.move(-127);
 
   chassis.pid_turn_set({48_in, 24_in}, ez::fwd, 100);
-  chassis.pid_wait_quick_chain();
+  chassis.pid_wait_quick();
 
   chassis.pid_odom_set({{48_in, 24_in}, ez::fwd, 110});
   chassis.pid_wait_quick();
 
   liftPID.target_set(1000);
   chassis.pid_turn_set(270_deg, 100);
-  lift_wait();
   chassis.pid_wait_quick();
+  lift_wait();
 
   // Score Set 2
   chassis.pid_odom_set({{24_in, 24_in}, ez::fwd, 110});
