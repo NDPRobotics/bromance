@@ -10,8 +10,8 @@ ez::Drive chassis(
     450);   // Wheel RPM = cartridge * (motor gear / wheel gear)
 
 // - `4.0` is the distance from the center of the wheel to the center of the robot
-ez::tracking_wheel horiz_tracker(-15, 2.125, -0.84);  // This tracking wheel is perpendicular to the drive wheels
-ez::tracking_wheel vert_tracker(-14, 2.125, 0.22);    // This tracking wheel is parallel to the drive wheels
+ez::tracking_wheel horiz_tracker(-15, 2.125, -0.92);  // This tracking wheel is perpendicular to the drive wheels
+ez::tracking_wheel vert_tracker(-14, 2.125, 0.49);    // This tracking wheel is parallel to the drive wheels
 
 void initialize() {
   // Print our branding over your terminal :D

@@ -426,18 +426,18 @@ void close_auton() {
   toggle.move(0);
 
   // Preload
+  liftPID.target_set(350);
   chassis.pid_odom_set({{0_in, 24_in}, ez::fwd, 110});
-  chassis.pid_wait();
-
-  liftPID.target_set(400);
-  chassis.pid_turn_set(90_deg, 100);
   chassis.pid_wait_quick();
   lift_wait();
+
+  chassis.pid_turn_set(90_deg, 100);
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_odom_set({{24_in, 24_in}, ez::fwd, 110});
   chassis.pid_wait();
 
-  liftPID.target_set(-500);
+  liftPID.target_set(-600);
   lift_wait();
   claw.move(127);
 
@@ -453,7 +453,7 @@ void close_auton() {
   chassis.pid_wait_quick();
 
   // Score Set 1
-  liftPID.target_set(800);
+  liftPID.target_set(600);
   chassis.pid_turn_set({24_in, 24_in}, ez::fwd, 100);
   chassis.pid_wait_quick();
   lift_wait();
@@ -462,33 +462,32 @@ void close_auton() {
   chassis.pid_wait_quick();
 
   liftPID.target_set(-900);
-  lift_wait();
   claw.move(127);
+  lift_wait();
 
   // Grab Set 2
   chassis.pid_odom_set({{24_in, 36_in}, ez::rev, 110});
   chassis.pid_wait_quick();
 
-  claw.move(-127);
-
   chassis.pid_turn_set({48_in, 24_in}, ez::fwd, 100);
+  claw.move(-127);
   chassis.pid_wait_quick();
 
   chassis.pid_odom_set({{48_in, 24_in}, ez::fwd, 110});
   chassis.pid_wait_quick();
 
-  liftPID.target_set(1000);
   chassis.pid_turn_set(270_deg, 100);
   chassis.pid_wait_quick();
-  lift_wait();
 
   // Score Set 2
+  liftPID.target_set(800);
+  lift_wait();
   chassis.pid_odom_set({{24_in, 24_in}, ez::fwd, 110});
   chassis.pid_wait_quick();
 
   liftPID.target_set(-1200);
-  lift_wait();
   claw.move(127);
+  lift_wait();
   chassis.pid_odom_set({{36_in, 24_in}, ez::rev, 110});
   chassis.pid_wait();
 }
