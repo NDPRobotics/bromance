@@ -8,12 +8,12 @@ const int SWING_SPEED = 110;
 ///
 void default_constants() {
   // P, I, D, and Start I
-  chassis.pid_drive_constants_set(20.0, 0.0, 140.0);         // fwd/rev constants, used for odom and non odom motions
+  chassis.pid_drive_constants_set(21.5, 0.0, 120.0);         // fwd/rev constants, used for odom and non odom motions
   chassis.pid_heading_constants_set(11.0, 0.0, 20.0);        // Holds the robot straight while going forward without odom
-  chassis.pid_turn_constants_set(3.0, 0.05, 20.0, 15.0);     // Turn in place constants
+  chassis.pid_turn_constants_set(4.56, 0.05, 30.0, 15.0);    // Turn in place constants
   chassis.pid_swing_constants_set(6.0, 0.0, 65.0);           // Swing constants
   chassis.pid_odom_angular_constants_set(6.5, 0.0, 52.5);    // Angular control for odom motions
-  chassis.pid_odom_boomerang_constants_set(17, 0.0, 120.5);  // Angular control for boomerang motions
+  chassis.pid_odom_boomerang_constants_set(5.8, 0.0, 32.5);  // Angular control for boomerang motions
 
   // Exit conditions
   chassis.pid_turn_exit_condition_set(90_ms, 3_deg, 250_ms, 7_deg, 500_ms, 500_ms);
@@ -33,11 +33,11 @@ void default_constants() {
 
   // The amount that turns are prioritized over driving in odom motions
   // - if you have tracking wheels, you can run this higher.  1.0 is the max
-  chassis.odom_turn_bias_set(0.5);
+  chassis.odom_turn_bias_set(0.9);
 
   chassis.odom_look_ahead_set(7_in);           // This is how far ahead in the path the robot looks at
-  chassis.odom_boomerang_distance_set(13_in);  // This sets the maximum distance away from target that the carrot point can be
-  chassis.odom_boomerang_dlead_set(0.325);     // This handles how aggressive the end of boomerang motions are
+  chassis.odom_boomerang_distance_set(16_in);  // This sets the maximum distance away from target that the carrot point can be
+  chassis.odom_boomerang_dlead_set(0.625);     // This handles how aggressive the end of boomerang motions are
 
   chassis.pid_angle_behavior_set(ez::shortest);  // Changes the default behavior for turning, this defaults it to the shortest path there
 }
@@ -435,11 +435,12 @@ void close_auton() {
   chassis.pid_wait_quick_chain();
 
   chassis.pid_odom_set({{24_in, 24_in}, ez::fwd, 110});
-  chassis.pid_wait();
+  chassis.pid_wait_quick();
 
   liftPID.target_set(-600);
   lift_wait();
   claw.move(127);
+  pros::delay(500);
 
   // Grab Set 1
   chassis.pid_odom_set({{12_in, 24_in}, ez::rev, 110});
@@ -476,12 +477,12 @@ void close_auton() {
   chassis.pid_odom_set({{48_in, 24_in}, ez::fwd, 110});
   chassis.pid_wait_quick();
 
+  liftPID.target_set(800);
   chassis.pid_turn_set(270_deg, 100);
   chassis.pid_wait_quick();
+  lift_wait();
 
   // Score Set 2
-  liftPID.target_set(800);
-  lift_wait();
   chassis.pid_odom_set({{24_in, 24_in}, ez::fwd, 110});
   chassis.pid_wait_quick();
 
@@ -489,5 +490,167 @@ void close_auton() {
   claw.move(127);
   lift_wait();
   chassis.pid_odom_set({{36_in, 24_in}, ez::rev, 110});
+  chassis.pid_wait();
+}
+
+void far_auton() {
+  // Prerequisites
+  claw.move(-127);
+
+  // Toggle
+  toggle.move(127);
+  pros::delay(500);
+  toggle.move(0);
+
+  // Preload
+  liftPID.target_set(350);
+  chassis.pid_odom_set({{0_in, 24_in}, ez::fwd, 110});
+  chassis.pid_wait_quick();
+  lift_wait();
+
+  chassis.pid_turn_set(-90_deg, 100);
+  chassis.pid_wait_quick_chain();
+
+  chassis.pid_odom_set({{-24_in, 24_in}, ez::fwd, 110});
+  chassis.pid_wait_quick();
+
+  liftPID.target_set(-600);
+  lift_wait();
+  claw.move(127);
+  pros::delay(500);
+
+  // Grab Set 1
+  chassis.pid_odom_set({{-12_in, 24_in}, ez::rev, 110});
+  chassis.pid_wait_quick();
+  claw.move(-127);
+
+  chassis.pid_turn_set({-38_in, 52_in}, ez::fwd, 100);
+  chassis.pid_wait_quick();
+
+  chassis.pid_odom_set({{-38_in, 52_in}, ez::fwd, 110});
+  chassis.pid_wait_quick();
+
+  // Score Set 1
+  liftPID.target_set(600);
+  chassis.pid_turn_set({-24_in, 24_in}, ez::fwd, 100);
+  chassis.pid_wait_quick();
+  lift_wait();
+
+  chassis.pid_odom_set({{-24_in, 24_in}, ez::fwd, 110});
+  chassis.pid_wait_quick();
+
+  liftPID.target_set(-900);
+  claw.move(127);
+  lift_wait();
+
+  // Grab Set 2
+  chassis.pid_odom_set({{-24_in, 36_in}, ez::rev, 110});
+  chassis.pid_wait_quick();
+
+  chassis.pid_turn_set({-48_in, 24_in}, ez::fwd, 100);
+  claw.move(-127);
+  chassis.pid_wait_quick();
+
+  chassis.pid_odom_set({{-48_in, 24_in}, ez::fwd, 110});
+  chassis.pid_wait_quick();
+
+  liftPID.target_set(800);
+  chassis.pid_turn_set(90_deg, 100);
+  chassis.pid_wait_quick();
+  lift_wait();
+
+  // Score Set 2
+  chassis.pid_odom_set({{-24_in, 24_in}, ez::fwd, 110});
+  chassis.pid_wait_quick();
+
+  liftPID.target_set(-1200);
+  claw.move(127);
+  lift_wait();
+  chassis.pid_odom_set({{-36_in, 24_in}, ez::rev, 110});
+  chassis.pid_wait();
+}
+
+void close_wall() {
+  // Prerequisites
+  claw.move(-127);
+
+  // Toggle
+  toggle.move(127);
+  pros::delay(500);
+  toggle.move(0);
+
+  // Preload
+  liftPID.target_set(350);
+  chassis.pid_odom_set({{0_in, 24_in}, ez::fwd, 110});
+  chassis.pid_wait_quick();
+  lift_wait();
+
+  chassis.pid_turn_set(90_deg, 100);
+  chassis.pid_wait_quick_chain();
+
+  chassis.pid_odom_set({{24_in, 24_in}, ez::fwd, 110});
+  chassis.pid_wait_quick();
+
+  // Score Preload
+  liftPID.target_set(-600);
+  lift_wait();
+  claw.move(127);
+  pros::delay(500);
+
+  // Grab Set 1
+  chassis.pid_odom_set({{12_in, 24_in}, ez::rev, 110});
+  chassis.pid_wait_quick();
+  claw.move(127);
+
+  chassis.pid_turn_set({24_in, 0_in}, ez::fwd, 100);
+  claw.move(-127);
+  chassis.pid_wait_quick();
+
+  chassis.pid_odom_set({{24_in, 0_in}, ez::fwd, 110});
+  chassis.pid_wait_quick();
+
+  chassis.pid_odom_set({{12_in, 24_in}, ez::rev, 110});
+  chassis.pid_wait_quick();
+
+  // Score Set 1
+  liftPID.target_set(600);
+  chassis.pid_turn_set(90_deg, 100);
+  chassis.pid_wait_quick();
+  lift_wait();
+
+  chassis.pid_odom_set({{24_in, 24_in}, ez::fwd, 110});
+  chassis.pid_wait_quick();
+
+  liftPID.target_set(-900);
+  claw.move(127);
+  lift_wait();
+
+  // Grab Set 2
+  chassis.pid_odom_set({{-12_in, 24_in}, ez::rev, 110});
+  chassis.pid_wait_quick();
+
+  chassis.pid_turn_set({-24_in, 0_in}, ez::fwd, 100);
+  claw.move(-127);
+  chassis.pid_wait_quick();
+
+  chassis.pid_odom_set({{-24_in, 0_in}, ez::fwd, 110});
+  chassis.pid_wait_quick();
+
+  chassis.pid_odom_set({{-12_in, 24_in}, ez::rev, 110});
+  chassis.pid_wait_quick();
+
+  // Score Set 2
+  liftPID.target_set(800);
+  chassis.pid_turn_set(90_deg, 100);
+  chassis.pid_wait_quick();
+  lift_wait();
+
+  chassis.pid_odom_set({{24_in, 24_in}, ez::fwd, 110});
+  chassis.pid_wait_quick();
+
+  liftPID.target_set(-1200);
+  claw.move(127);
+  lift_wait();
+  chassis.pid_odom_set({{12_in, 24_in}, ez::rev, 110});
   chassis.pid_wait();
 }

@@ -45,7 +45,9 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add(
-      {{"Close Auton\n\nI Love Danny Salnik", close_auton},
+      {{"Close Auton (Preplaced)\n\nI Love Danny Salnik", close_auton},
+       {"Far Auton (Preplaced)\n\nI Love Alex Chung", far_auton},
+       {"Close Wall\n\nI Love Jovanhy", close_wall},
        {"Drive\n\nDrive forward and come back", drive_example},
        {"Turn\n\nTurn 3 times.", turn_example},
        {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},

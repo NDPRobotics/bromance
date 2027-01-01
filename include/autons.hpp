@@ -3,6 +3,8 @@
 void default_constants();
 
 void close_auton();
+void far_auton();
+void close_wall();
 void drive_example();
 void turn_example();
 void drive_and_turn();
