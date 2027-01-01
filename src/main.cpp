@@ -48,6 +48,8 @@ void initialize() {
       {{"Close Auton (Preplaced)\n\nI Love Danny Salnik", close_auton},
        {"Far Auton (Preplaced)\n\nI Love Alex Chung", far_auton},
        {"Close Wall\n\nI Love Jovanhy", close_wall},
+       {"Far Wall\n\nI Love JP", far_wall},
+       {"Skills\n\nMr. Palardy's the goat!", skills},
        {"Drive\n\nDrive forward and come back", drive_example},
        {"Turn\n\nTurn 3 times.", turn_example},
        {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},
